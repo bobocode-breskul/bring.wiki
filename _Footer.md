@@ -1,1 +1,1 @@
-[Getting Started](https://github.com/bobocode-breskul/bring/wiki/Getting-Started)
+### [Bobocode &copy; 2023]()
