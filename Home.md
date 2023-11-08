@@ -4,8 +4,8 @@ Welcome to the bring wiki!
 
 Bring is a custom web framework that combines HTTP request handling with a Dependency Injection container.
 
-[Getting Started](https://github.com/bobocode-breskul/bring/wiki/Getting-Started)
-[Deployment](https://github.com/bobocode-breskul/bring/wiki/Deployment)
+* [Getting Started](https://github.com/bobocode-breskul/bring/wiki/Getting-Started)
+* [Deployment](https://github.com/bobocode-breskul/bring/wiki/Deployment)
 
 ## Features
 
