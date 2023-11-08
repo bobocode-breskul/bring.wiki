@@ -35,7 +35,7 @@ Ask Ruslan in private message:
 ## Recieve GPG public key
 gpg --keyserver keyserver.ubuntu.com --recv-keys 9E5F5FE1F8C7117A57AC5AAC06C1871408180246
 
-## Check java and maven versions
+## Check Java and Maven versions
 Make sure you have right version of Java and Maven.
 The versions that work for me: Maven 3.9.5 and Java 17.0.8
 
