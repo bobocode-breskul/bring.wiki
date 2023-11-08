@@ -36,8 +36,7 @@ Ask Ruslan in private message:
 gpg --keyserver keyserver.ubuntu.com --recv-keys 9E5F5FE1F8C7117A57AC5AAC06C1871408180246
 
 ## Check Java and Maven versions
-Make sure you have right version of Java and Maven.
-The versions that work for me: Maven 3.9.5 and Java 17.0.8
+Make sure you have right version of Java and Maven. I'm using Maven 3.9.5 and Java 17.0.8
 
 ## Change version and deploy
 Сhange our artifact version to the new one and deploy
