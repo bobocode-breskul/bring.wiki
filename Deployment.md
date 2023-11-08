@@ -40,7 +40,7 @@ Make sure you have right version of Java and Maven.
 The versions that work for me: Maven 3.9.5 and Java 17.0.8
 
 ## Change version and deploy
-After that you need to change our artifact version to the new one and deploy
+Сhange our artifact version to the new one and deploy
 
 `mvn versions:set -DnewVersion=1.2.3` 
 **Note: change 1.2.3 to your new version**
