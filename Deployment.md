@@ -28,7 +28,8 @@ For successful deployment you need `gpg` or `gpg2` command available in your com
 Ask Ruslan in private message:
 - server username
 - server password
-- gpg.passphrase
+
+Change gpg.passphrase to your gpg passphrase that you'll genetate in the next step
 
 **Note: gpg.executable could be gpg or gpg2, please check chich one is available for you**
 
