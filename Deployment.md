@@ -51,7 +51,7 @@ Make sure you have right version of Java and Maven. I'm using Maven 3.9.5 and Ja
 Сhange our artifact version to the new one and deploy
 
 `mvn versions:set -DnewVersion=1.2.3` 
-**Note: change 1.2.3 to your new version**
+**Note: change 1.2.3 to your new version. The latest version you can check [here](https://repo1.maven.org/maven2/io/github/bobocode-breskul/bring/)**
 
 `mvn clean deploy`
 
