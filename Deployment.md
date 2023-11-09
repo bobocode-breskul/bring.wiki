@@ -10,7 +10,7 @@ For successful deployment you need `gpg` or `gpg2` command available in your com
 `gpg --keyserver keyserver.ubuntu.com --send-keys CA925CD6C9E8D064FF05B4728190C4130ABA0F98
 `
 
-**Note: Change CA925CD6C9E8D064FF05B4728190C4130ABA0F98 to your generated key**
+**Note: change CA925CD6C9E8D064FF05B4728190C4130ABA0F98 to your generated key**
 
 ## Add changes to ~/.m2/settings.xml file
 
