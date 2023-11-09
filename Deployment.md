@@ -32,8 +32,16 @@ Ask Ruslan in private message:
 
 **Note: gpg.executable could be gpg or gpg2, please check chich one is available for you**
 
-## Recieve GPG public key
-gpg --keyserver keyserver.ubuntu.com --recv-keys 9E5F5FE1F8C7117A57AC5AAC06C1871408180246
+## Generate GPG key
+
+`gpg --gen-key`
+
+## Publish your GPG key
+
+`gpg --keyserver keyserver.ubuntu.com --send-keys CA925CD6C9E8D064FF05B4728190C4130ABA0F98
+`
+
+**Note: Change CA925CD6C9E8D064FF05B4728190C4130ABA0F98 to your generated key**
 
 ## Check Java and Maven versions
 Make sure you have right version of Java and Maven. I'm using Maven 3.9.5 and Java 17.0.8
@@ -44,4 +52,8 @@ Make sure you have right version of Java and Maven. I'm using Maven 3.9.5 and Ja
 `mvn versions:set -DnewVersion=1.2.3` 
 **Note: change 1.2.3 to your new version**
 
-`mvn clean deploy -P release`
+`mvn clean deploy`
+
+## More
+
+If you have `gpg: signing failed: Inappropriate ioctl for device` error, run this command `export GPG_TTY=$(tty)`
