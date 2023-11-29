@@ -1,10 +1,11 @@
 Here is a quick teaser of a complete Bring application in Java:
 
-Add BringContainer.run("org.example") to your main method, where "org.example" is your package name.
+Add BringContainer.run(Main.class) to your main method, where "Main.class" is your class annotated with annotation @BringComponentScan.
 
 ```java
 package org.example;
 
+@BringComponentScan
 public class Main {
   public static void main(String[] args) {
     BringContainer.run(Main.class);
