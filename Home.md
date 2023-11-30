@@ -7,6 +7,7 @@ Bring is a custom web framework that combines HTTP request handling with a Depen
 * [Getting Started](https://github.com/bobocode-breskul/bring/wiki/Getting-Started)
 * [Architecture](https://github.com/bobocode-breskul/bring/wiki/Architecture)
 * [Deployment](https://github.com/bobocode-breskul/bring/wiki/Deployment)
+* [Application properties configuration](https://github.com/bobocode-breskul/bring/wiki/Application-properties-configuration)
 
 ## Features
 
