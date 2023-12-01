@@ -100,7 +100,7 @@ Dependency injection using simple direct classes.
 public class CallerService {  
     private final DependencyService dependencyService;  
   
-	public CallerService(DependencyService dependencyService) {  
+    public CallerService(DependencyService dependencyService) {  
         this.dependencyService = dependencyService;
     }
   
