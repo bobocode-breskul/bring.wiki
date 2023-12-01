@@ -266,10 +266,10 @@ public class BaseController {
 ```
 ### Example 7: Controller method input handling
 Controller can handle input in different ways and combinations:
-	- HttpServletRequest/HttpServletResponse as parameter
-	- request parameter using @RequestParam annotation
-	- raw object using @RequestBody annotation (plain text or JSON as input)
-	- user-friendly request wrapper using BringRequest<> object (plain text or JSON as input), provides URL, HTTP request method, headers, and body
+- HttpServletRequest/HttpServletResponse as parameter
+- request parameter using @RequestParam annotation
+- raw object using @RequestBody annotation (plain text or JSON as input)
+- user-friendly request wrapper using BringRequest<> object (plain text or JSON as input), provides URL, HTTP request method, headers, and body
 All mentioned method parameters could be easily combined to achieve maximum results.
 HttpServletRequest and HttpServletResponse method parameter injection:
 ```java
