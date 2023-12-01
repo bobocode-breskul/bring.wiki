@@ -24,14 +24,16 @@ Bring Framework is designed to simplify the development of web applications in J
 	- fail fast: application won't run if badly configured
 - **Bean declaration**:
 	- by annotation
+	- by java configuration (partially, singletone only)
 ```java
+// add component by annotation
 @BringComponent
 public class AnnotatedBean {
 
 }
 ```
-	- by java configuration (partially, singletone only)
 ```java
+// add component by configuration class
 @BringConfiguration
 public class Config {
 
