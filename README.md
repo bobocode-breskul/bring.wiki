@@ -255,7 +255,8 @@ public class BaseController {
   }
 }
 ```
-### Example 7: Customization of exception handling
+### Example 7: Customisation of exception handling
+Create your custom exception handler using @ErrorHandlerController and @ExceptionHandler.
 ```java
 @ErrorHandlerController
 public class GlobalErrorHandler {
