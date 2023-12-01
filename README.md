@@ -46,7 +46,7 @@ Bring Framework is designed to simplify the development of web applications in J
 - **Controller method parameters injection (combination)**:
 	- HttpServletRequest/HttpServletResponse
 	- RequestBody annotation as plain text or JSON
-	- RequestParam annotation ???
+	- RequestParam annotation
 	- user friendly request wrapper BringRequest object as plain text or JSON
 - **Controller method response handling**:
 	- any raw object as plain text or JSON
