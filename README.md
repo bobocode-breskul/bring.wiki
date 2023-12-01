@@ -102,7 +102,8 @@ public class GlobalErrorHandler {
   }
 
   @ExceptionHandler
-  public BringResponse<String> handleResourceNotFoundException(SystemEngineException ex) {
+  public BringResponse<String> handleResourceNotFoundException(SystemEngineException ex, HttpServletRequest req) {
+    String errorMessage = "An error occurs when reaching [%s] due to [%s]".formatted(req.getPath, ex.getMessage());
     return new BringResponse<>(ex.getMessage(), Map.of("TestHeader", "TestValue"),
         ResponseStatus.INTERNAL_SERVER_ERROR);
   }
