@@ -82,7 +82,7 @@ logging=<LOGGING LEVEL [INFO|DEBUG|WARN|ERROR]>
 ## Usage
 
 ### Example 1: Launch HTTP application
-Read all beans in the package where launched class is located and launch HTTP application
+Read all beans in the package where launched class is located and launch HTTP application. Main application class should be in the package, non-package (default) is not supported.
 
 ```java
 @BringComponentScan  
