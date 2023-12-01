@@ -24,7 +24,33 @@ Bring Framework is designed to simplify the development of web applications in J
 	- fail fast: application won't run if badly configured
 - **Bean declaration**:
 	- by annotation
+```java
+@BringComponent
+public class AnnotatedBean {
+
+}
+```
 	- by java configuration (partially, singletone only)
+```java
+@BringConfiguration
+public class Config {
+
+  @BringBean
+  public ObjectMapper getObjectMapper() {
+    return new ObjectMapper();
+  }
+
+  @BringBean
+  public ParentBean getParent(packag.BeanSample beanSample, AnnotatedBean annotatedBean) {
+    return new ParentBean(beanSample, annotatedBean);
+  }
+
+  @BringBean
+  public BeanSample getBeanSample() {
+    return new packag.BeanSample();
+  }
+}
+```
 - **Bean dependencies processing**:
 	- injection by type:
 		- direct class
