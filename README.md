@@ -253,6 +253,15 @@ public class BaseController {
 
     return BringResponse.ok(dto.toString());
   }
+
+  @Get("/byte")
+  public BringResponse<byte[]> doGetByte() {
+    RequestDto dto = new RequestDto();
+    dto.setString("Hello world");
+    dto.setInteger(42);
+
+    return BringResponse.ok(dto.toString().getBytes());
+  }
 }
 ```
 ### Example 7: Customisation of exception handling
