@@ -166,6 +166,28 @@ public class Config {
   }
 }
 ```
+Example 1: Defining bean scope singletone:
+```java
+@BringComponent
+@Scope
+public class MyBean {
+}
+```
+or
+```java
+@BringComponent
+@Scope("singleton")
+public class MyBean {
+}
+```	
+
+Example 1: Defining bean scope prototype:
+```java
+@BringComponent
+@Scope("prototype")
+public class MyBean {
+}
+```
 
 ## Contributing
 We welcome contributions! 
