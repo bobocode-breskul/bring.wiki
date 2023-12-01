@@ -101,20 +101,24 @@ public class CallerService {
     private final DependencyService dependencyService;  
   
     public CallerService(DependencyService dependencyService) {  
-        this.dependencyService = dependencyService;
-    }
+        this.dependencyService = dependencyService;  
+    }  
   
     public String doCall(String input) {  
-        return dependencyService.doWork(input);
+        return dependencyService.doWork(input);  
     }  
 }
 
 @BringComponent  
-public class DependencyService {  
+public class DependencyServiceImpl implements DependencyService {  
     public String doWork(String input) {  
         //... do logic  
-        return "RESULT"; 
+        return "RESULT";  
     }  
+}
+
+public interface DependencyService {  
+    String doWork(String input);  
 }
 ```
 ### Example 2: Customization of exception handling
