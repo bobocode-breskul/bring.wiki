@@ -113,9 +113,34 @@ public class GlobalErrorHandler {
   }
 }
 ```
-### Example 3: ...
+### Example 3: Component creations
 ```java
+// add component by annotation
+@BringComponent
+public class AnnotatedBean {
 
+}
+```
+```java
+// add component by configuration class
+@BringConfiguration
+public class Config {
+
+  @BringBean
+  public ObjectMapper getObjectMapper() {
+    return new ObjectMapper();
+  }
+
+  @BringBean
+  public ParentBean getParent(packag.BeanSample beanSample, AnnotatedBean annotatedBean) {
+    return new ParentBean(beanSample, annotatedBean);
+  }
+
+  @BringBean
+  public BeanSample getBeanSample() {
+    return new packag.BeanSample();
+  }
+}
 ```
 
 ## Contributing
