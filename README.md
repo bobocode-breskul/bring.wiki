@@ -52,7 +52,7 @@ Bring Framework is designed to simplify the development of web applications in J
 - **Controller method response handling**:
 	- any raw object as plain text or JSON
 	- user friendly response wrapper BringResponse object as bytes, plain text or JSON
-- **Customization of exception handling**: using customizable exception handling advice
+- **Customisation of exception handling**: using customizable exception handling advice
 - **Properties application configuration**: control application configuration with application properties
 - **Logging controller**: control logging level with application properties
 - **Controlling banner**: enable/disable banner with application properties
@@ -275,14 +275,25 @@ public class GlobalErrorHandler {
   }
 }
 ```
-### Example 8: Logging controller
-Control logging level with application properties
+### Example 8: Properties application configuration
+Configure your application context.
+Create application.properties file in the resources folder. 
+Configuration has next options:
+
+```properties
+server.port=<SERVER PORT NUMBER>
+banner=<BOOLEAN>
+logging=<LOGGING LEVEL [INFO|DEBUG|WARN|ERROR]>
+```
+
+### Example 9: Logging controller
+Control logging level with application properties in the resources folder
 ```properties
 logging=<LOGGING LEVEL [INFO|DEBUG|WARN|ERROR]>
 ```
 
-### Example 9: Controlling banner
-Enable/disable banner using application.properties
+### Example 10: Controlling banner
+Enable/disable banner using application.properties in the resources folder
 ```properties
 banner=<BOOLEAN>
 ```
