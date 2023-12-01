@@ -1,4 +1,5 @@
 
+
 # Bring Framework ![Bobocode Breskul Team](https://img.shields.io/badge/Bobocode%20Breskul%20Team-8A2BE2) [![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](https://opensource.org/licenses/Apache-2.0)
 
 ## What is Bring Framework?
@@ -93,7 +94,38 @@ public class App {
   }
 }
 ```
-### Example 2: Simple dependency injection
+### Example 2: Bean declaration
+Annotation based bean declaration:
+```java
+// add component by annotation
+@BringComponent
+public class NestedBean {
+
+}
+```
+Java configuration based bean declaration:
+```java
+// add component by Java configuration class
+@BringConfiguration
+public class Config {
+
+  @BringBean
+  public ObjectMapper getObjectMapper() {
+    return new ObjectMapper();
+  }
+
+  @BringBean
+  public ParentBean getParent(packag.BeanSample beanSample, AnnotatedBean annotatedBean) {
+    return new ParentBean(beanSample, annotatedBean);
+  }
+
+  @BringBean
+  public BeanSample getBeanSample() {
+    return new packag.BeanSample();
+  }
+}
+```
+### Example 3: Simple dependency injection
 Dependency injection using simple direct classes.
 ```java
 @BringComponent  
@@ -121,7 +153,7 @@ public interface DependencyService {
     String doWork(String input);  
 }
 ```
-### Example 3: Handling ambiguous beans creation
+### Example 4: Handling ambiguous beans creation
 If more than one constructor is available in bean then @Autowired annotation should be used to mark the constructor that should be used.
 If more than one interface candidate is available, then the dependent bean could be marked as @Primary to indicate that this bean should be used by default. Also bean can specify its name in @BringComponent("NAME") and @Qualifier("NAME") could be used on the constructor parameter to indicate what bean should be used.
 ```java
@@ -171,65 +203,7 @@ public interface DependencyService {
     String doWork(String input);  
 }
 ```
-### Example 2: Customization of exception handling
-```java
-@ErrorHandlerController
-public class GlobalErrorHandler {
-
-  @ExceptionHandler
-  public BringResponse<String> handleResourceNotFoundException(ResourceNotFoundException ex) {
-    return new BringResponse<>(ex.getMessage(), Map.of("TestHeader", "TestValue"), 
-        ResponseStatus.NOT_FOUND);
-  }
-
-  @ExceptionHandler
-  public BringResponse<String> handleResourceNotFoundException(SystemEngineException ex, HttpServletRequest req) {
-    String errorMessage = 
-        "An error occurs when reaching [%s] due to [%s]".formatted(req.getPath, ex.getMessage());
-    return new BringResponse<>(ex.getMessage(), Map.of("TestHeader", "TestValue"),
-        ResponseStatus.INTERNAL_SERVER_ERROR);
-  }
-}
-```
-### Example 3: Component creations
-```java
-// add component by annotation
-@BringComponent
-public class NestedBean {
-
-}
-
-@BringComponent
-public class AnnotatedBean {
-  private final NestedBean nestedBean;
-
-  public AnnotatedBean(NestedBean nestedBean) {
-    this.nestedBean = nestedBean;
-  }
-}
-```
-```java
-// add component by configuration class
-@BringConfiguration
-public class Config {
-
-  @BringBean
-  public ObjectMapper getObjectMapper() {
-    return new ObjectMapper();
-  }
-
-  @BringBean
-  public ParentBean getParent(packag.BeanSample beanSample, AnnotatedBean annotatedBean) {
-    return new ParentBean(beanSample, annotatedBean);
-  }
-
-  @BringBean
-  public BeanSample getBeanSample() {
-    return new packag.BeanSample();
-  }
-}
-```
-### Example 1: Defining bean scope:
+### Example 5: Defining bean scope:
 Define SINGLETON bean:
 ```java
 @BringComponent
@@ -252,6 +226,27 @@ Define bean scope prototype:
 public class MyBean {
 }
 ```
+### Example 6: Customization of exception handling
+```java
+@ErrorHandlerController
+public class GlobalErrorHandler {
+
+  @ExceptionHandler
+  public BringResponse<String> handleResourceNotFoundException(ResourceNotFoundException ex) {
+    return new BringResponse<>(ex.getMessage(), Map.of("TestHeader", "TestValue"), 
+        ResponseStatus.NOT_FOUND);
+  }
+
+  @ExceptionHandler
+  public BringResponse<String> handleResourceNotFoundException(SystemEngineException ex, HttpServletRequest req) {
+    String errorMessage = 
+        "An error occurs when reaching [%s] due to [%s]".formatted(req.getPath, ex.getMessage());
+    return new BringResponse<>(ex.getMessage(), Map.of("TestHeader", "TestValue"),
+        ResponseStatus.INTERNAL_SERVER_ERROR);
+  }
+}
+```
+
 
 ## Contributing
 We welcome contributions! 
