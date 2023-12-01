@@ -115,7 +115,7 @@ public class Config {
   }
 
   @BringBean
-  public ParentBean getParent(packag.BeanSample beanSample, AnnotatedBean annotatedBean) {
+  public ParentBean getParent(BeanSample beanSample, AnnotatedBean annotatedBean) {
     return new ParentBean(beanSample, annotatedBean);
   }
 
@@ -126,7 +126,8 @@ public class Config {
 }
 ```
 ### Example 3: Simple dependency injection
-Dependency injection using simple direct classes.
+Dependencies could be injected only by constructors. If no dependencies defined then default constructor will be used for bean creation.
+Dependency injection using simple direct classes:
 ```java
 @BringComponent  
 public class CallerService {  
