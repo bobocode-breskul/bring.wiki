@@ -264,7 +264,56 @@ public class BaseController {
   }
 }
 ```
-### Example 7: Customisation of exception handling
+### Example 7: Controller method input handling
+Controller can handle input in different ways and combinations:
+	- HttpServletRequest/HttpServletResponse as parameter
+	- request parameter using @RequestParam annotation
+	- raw object using @RequestBody annotation (plain text or JSON as input)
+	- user-friendly request wrapper using BringRequest<> object (plain text or JSON as input), provides URL, HTTP request method, headers, and body
+All mentioned method parameters could be easily combined to achieve maximum results.
+HttpServletRequest and HttpServletResponse method parameter injection:
+```java
+@Get("/get-servlet-request")  
+public void postWithHttpServlet(HttpServletRequest request, HttpServletResponse response) {  
+    // do work with request and response  
+}
+```
+Request parameter method injection:
+```java
+@Get("/get-request-param")  
+public void getRequestParam(@RequestParam("name") String name) {  
+    // do work with request param  
+}
+```
+Request body method injection:
+```java
+@Post("/post-request-body")  
+public void postRawObject(@RequestBody PersonDto person) {  
+    // do work with DTO  
+}
+```
+Request body with HttpServletRequest combination method injection:
+```java
+@Post("/post-request-body-servlet")  
+public void postRawObjectWithHttpServlet(@RequestBody PersonDto person, HttpServletRequest request) {  
+    // do work with DTO  
+}
+```
+User-friendly request wrapper using BringRequest<>:
+```java
+@Post("/post-http-entity")  
+public void postEntity(BringRequest<PersonDto> personRequest) {  
+    // do work with http entity  
+}
+```
+BringRequest with @RequestMethod annotation combination:
+```java
+@Post("/post-http-entity-param")  
+public void postEntityWithRequestParam(BringRequest<PersonDto> personRequest, @RequestParam("name") String name) {  
+    // do work with http entity and param  
+}
+```
+### Example 8: Customisation of exception handling
 Create your custom exception handler using @ErrorHandlerController and @ExceptionHandler.
 ```java
 @ErrorHandlerController
@@ -285,7 +334,7 @@ public class GlobalErrorHandler {
   }
 }
 ```
-### Example 8: Properties application configuration
+### Example 9: Properties application configuration
 Configure your application context.
 Create application.properties file in the resources folder. 
 Configuration has next options:
@@ -296,13 +345,13 @@ banner=<BOOLEAN>
 logging=<LOGGING LEVEL [INFO|DEBUG|WARN|ERROR]>
 ```
 
-### Example 9: Logging controller
+### Example 10: Logging controller
 Control logging level with application properties in the resources folder
 ```properties
 logging=<LOGGING LEVEL [INFO|DEBUG|WARN|ERROR]>
 ```
 
-### Example 10: Controlling banner
+### Example 11: Controlling banner
 Enable/disable banner using application.properties in the resources folder
 ```properties
 banner=<BOOLEAN>
