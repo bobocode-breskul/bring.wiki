@@ -204,7 +204,7 @@ public interface DependencyService {
 }
 ```
 ### Example 5: Defining bean scope:
-Define SINGLETON bean:
+Define SINGLETON bean (if the value attribute is not set explicitly, the default assumption is that the scope is singleton):
 ```java
 @BringComponent
 @Scope
