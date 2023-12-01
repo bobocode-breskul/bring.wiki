@@ -76,7 +76,7 @@ public class MyController {
 
 ## Contributing
 We welcome contributions! 
-If you'd like to contribute to Bring, please contact with the team Breskul!
+If you'd like to contribute to Bring, please contact with the team Breskul.
 
 
 ## License
