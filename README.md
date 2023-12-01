@@ -53,7 +53,7 @@ Bring Framework is designed to simplify the development of web applications in J
 	- any raw object as plain text or JSON
 	- user friendly response wrapper BringResponse object as bytes, plain text or JSON
 - **Customization of exception handling**: using customizable exception handling advice
--**Properties application configuration**: control application configuration with application properties
+- **Properties application configuration**: control application configuration with application properties
 - **Logging controller**: control logging level with application properties
 - **Controlling banner:**: control intro banner with application properties
 
@@ -247,7 +247,34 @@ public class GlobalErrorHandler {
   }
 }
 ```
+### Example 7: Controller method response handling:
+Try out user friendly response wrapper BringResponse object as bytes, plain text or JSON
+```java
+@RestController
+@RequestMapping
+public class BaseController {
+  private final ObjectMapper mapper = new ObjectMapper();
 
+  @Get("/json")
+  public BringResponse<JsonNode> doGetJson() {
+    RequestDto dto = new RequestDto();
+    dto.setString("Hello world");
+    dto.setInteger(42);
+
+    JsonNode node = mapper.valueToTree(dto);
+    return BringResponse.ok(node);
+  }
+
+  @Get("/text")
+  public BringResponse<String> doGetText() {
+    RequestDto dto = new RequestDto();
+    dto.setString("Hello world");
+    dto.setInteger(42);
+
+    return BringResponse.ok(dto.toString());
+  }
+}
+```
 
 ## Contributing
 We welcome contributions! 
