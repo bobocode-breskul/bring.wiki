@@ -21,9 +21,12 @@ Bring Framework is designed to simplify the development of web applications in J
 
 ## Features
 
-- **Dependency injection**:
-	- fail fast:
-		- application won't run if badly configured
+- **Dependency injection container**:
+	- fail fast: application won't run if badly configured
+- **Bean declaration**:
+	- by annotation
+	- by java configuration (partially, singletone only)
+- **Bean dependencies processing**:
 	- injection by type:
 		- direct class
 		- interface usage
@@ -34,9 +37,6 @@ Bring Framework is designed to simplify the development of web applications in J
 - **Bean scope options**:
 	- singletone
 	- prototype
-- **Bean declaration**:
-	- by annotation
-	- by java configuration (partially, singletone only)
 - **Embedded Tomcat based HTTP server**
 - **Dispatcher mapping**:
 	- RestControllers as IoC beans
