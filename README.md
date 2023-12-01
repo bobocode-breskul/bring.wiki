@@ -141,8 +141,17 @@ public class GlobalErrorHandler {
 ```java
 // add component by annotation
 @BringComponent
-public class AnnotatedBean {
+public class NestedBean {
 
+}
+
+@BringComponent
+public class AnnotatedBean {
+  private final NestedBean nestedBean;
+
+  public AnnotatedBean(NestedBean nestedBean) {
+    this.nestedBean = nestedBean;
+  }
 }
 ```
 ```java
