@@ -97,12 +97,14 @@ public class GlobalErrorHandler {
 
   @ExceptionHandler
   public BringResponse<String> handleResourceNotFoundException(ResourceNotFoundException ex) {
-    return new BringResponse<>(ex.getMessage(), Map.of("TestHeader", "TestValue"), ResponseStatus.NOT_FOUND);
+    return new BringResponse<>(ex.getMessage(), Map.of("TestHeader", "TestValue"), 
+        ResponseStatus.NOT_FOUND);
   }
 
   @ExceptionHandler
   public BringResponse<String> handleResourceNotFoundException(SystemEngineException ex) {
-    return new BringResponse<>(ex.getMessage(), Map.of("TestHeader", "TestValue"), ResponseStatus.INTERNAL_SERVER_ERROR);
+    return new BringResponse<>(ex.getMessage(), Map.of("TestHeader", "TestValue"),
+        ResponseStatus.INTERNAL_SERVER_ERROR);
   }
 }
 ```
