@@ -93,6 +93,30 @@ public class App {
   }
 }
 ```
+### Example 2: Simple dependency injection
+Dependency injection using simple direct classes.
+```java
+@BringComponent  
+public class CallerService {  
+    private final DependencyService dependencyService;  
+  
+	public CallerService(DependencyService dependencyService) {  
+        this.dependencyService = dependencyService;
+    }
+  
+    public String doCall(String input) {  
+        return dependencyService.doWork(input);
+    }  
+}
+
+@BringComponent  
+public class DependencyService {  
+    public String doWork(String input) {  
+        //... do logic  
+        return "RESULT"; 
+    }  
+}
+```
 ### Example 2: Customization of exception handling
 ```java
 @ErrorHandlerController
