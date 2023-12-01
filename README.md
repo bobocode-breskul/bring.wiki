@@ -121,6 +121,56 @@ public interface DependencyService {
     String doWork(String input);  
 }
 ```
+### Example 3: Handling ambiguous beans creation
+If more than one constructor is available in bean then @Autowired annotation should be used to mark the constructor that should be used.
+If more than one interface candidate is available, then the dependent bean could be marked as @Primary to indicate that this bean should be used by default. Also bean can specify its name in @BringComponent("NAME") and @Qualifier("NAME") could be used on the constructor parameter to indicate what bean should be used.
+```java
+@BringComponent  
+public class CallerService {  
+    private final DependencyService dependencyServiceOne;  
+    private final DependencyService dependencyServiceTwo;  
+  
+    public CallerService(DependencyService dependencyServiceOne) {  
+        this.dependencyServiceOne = dependencyServiceOne;  
+        this.dependencyServiceTwo = null;  
+    }  
+  
+    // constructor is used for bean creation using @Autowired  
+    @Autowired  
+    public CallerService(DependencyService dependencyServiceOne, @Qualifier("ServiceB") DependencyService dependencyServiceTwo) {  
+        // set using @Primary  
+       this.dependencyServiceOne = dependencyServiceOne;  
+       // set using @Qualifier  
+       this.dependencyServiceTwo = dependencyServiceTwo;  
+    }  
+  
+    public String doCall(String input) {  
+        return dependencyServiceOne.doWork(input);  
+    }  
+}
+
+@Primary  
+@BringComponent("ServiceA")  
+public class DependencyServiceA implements DependencyService {  
+    public String doWork(String input) {  
+        //... do logic  
+        return "A " + input;  
+    }  
+}
+
+@BringComponent("ServiceB")  
+public class DependencyServiceB implements DependencyService {  
+    @Override  
+  public String doWork(String input) {  
+      //... do logic  
+      return "A " + input;  
+  }  
+}
+
+public interface DependencyService {  
+    String doWork(String input);  
+}
+```
 ### Example 2: Customization of exception handling
 ```java
 @ErrorHandlerController
