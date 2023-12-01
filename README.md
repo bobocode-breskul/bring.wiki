@@ -55,7 +55,7 @@ Bring Framework is designed to simplify the development of web applications in J
 - **Customization of exception handling**: using customizable exception handling advice
 - **Properties application configuration**: control application configuration with application properties
 - **Logging controller**: control logging level with application properties
-- **Controlling banner**: control intro banner with application properties
+- **Controlling banner**: enable/disable banner with application properties
 
 ## Getting Started
 
@@ -227,27 +227,7 @@ Define bean scope prototype:
 public class MyBean {
 }
 ```
-### Example 6: Customization of exception handling
-```java
-@ErrorHandlerController
-public class GlobalErrorHandler {
-
-  @ExceptionHandler
-  public BringResponse<String> handleResourceNotFoundException(ResourceNotFoundException ex) {
-    return new BringResponse<>(ex.getMessage(), Map.of("TestHeader", "TestValue"), 
-        ResponseStatus.NOT_FOUND);
-  }
-
-  @ExceptionHandler
-  public BringResponse<String> handleResourceNotFoundException(SystemEngineException ex, HttpServletRequest req) {
-    String errorMessage = 
-        "An error occurs when reaching [%s] due to [%s]".formatted(req.getPath, ex.getMessage());
-    return new BringResponse<>(ex.getMessage(), Map.of("TestHeader", "TestValue"),
-        ResponseStatus.INTERNAL_SERVER_ERROR);
-  }
-}
-```
-### Example 7: Controller method response handling:
+### Example 6: Controller method response handling:
 Try out user friendly response wrapper BringResponse object as bytes, plain text or JSON
 ```java
 @RestController
@@ -274,6 +254,37 @@ public class BaseController {
     return BringResponse.ok(dto.toString());
   }
 }
+```
+### Example 7: Customization of exception handling
+```java
+@ErrorHandlerController
+public class GlobalErrorHandler {
+
+  @ExceptionHandler
+  public BringResponse<String> handleResourceNotFoundException(ResourceNotFoundException ex) {
+    return new BringResponse<>(ex.getMessage(), Map.of("TestHeader", "TestValue"), 
+        ResponseStatus.NOT_FOUND);
+  }
+
+  @ExceptionHandler
+  public BringResponse<String> handleResourceNotFoundException(SystemEngineException ex, HttpServletRequest req) {
+    String errorMessage = 
+        "An error occurs when reaching [%s] due to [%s]".formatted(req.getPath, ex.getMessage());
+    return new BringResponse<>(ex.getMessage(), Map.of("TestHeader", "TestValue"),
+        ResponseStatus.INTERNAL_SERVER_ERROR);
+  }
+}
+```
+### Example 8: Logging controller
+Control logging level with application properties
+```properties
+logging=<LOGGING LEVEL [INFO|DEBUG|WARN|ERROR]>
+```
+
+### Example 9: Controlling banner
+Enable/disable banner using application.properties
+```properties
+banner=<BOOLEAN>
 ```
 
 ## Contributing
