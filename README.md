@@ -32,6 +32,7 @@ Bring Framework is designed to simplify the development of web applications in J
 		- inject by name
 		- inject by qualifier
 		- inject by primary
+		- inject by autowired constructor parameter
 - **Injection strategy**: by constructor only
 - **Bean scope options**:
 	- singletone
