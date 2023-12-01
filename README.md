@@ -81,13 +81,15 @@ logging=<LOGGING LEVEL [INFO|DEBUG|WARN|ERROR]>
 
 ## Usage
 
-### Example 1: Creating a Simple Controller
+### Example 1: Launch HTTP application
+Read all beans in the package where launched class is located and launch HTTP application
 
 ```java
-@Annotation
-@RequestMapping("/api")
-public class MyController {
-  // Controller code here...
+@BringComponentScan  
+public class App {  
+    public static void main(String[] args) {
+        BringContainer.run(App.class);
+  }
 }
 ```
 ### Example 2: Customization of exception handling
