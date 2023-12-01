@@ -10,7 +10,6 @@ It uses IoC (Inversion of Control) container, which allows to create objects and
 - [Introduction](#introduction)
 - [Features](#features)
 - [Getting Started](#getting-started)
-- [Configuration](#configuration)
 - [Usage](#usage)
 - [Contributing](#contributing)
 - [License](#license)
@@ -78,10 +77,6 @@ server.port=<SERVER PORT NUMBER>
 banner=<BOOLEAN>
 logging=<LOGGING LEVEL [INFO|DEBUG|WARN|ERROR]>
 ```
-
-## Configuration
-
-To customize the behavior of the Bring Framework, you can configure various properties in your application...
 
 ## Usage
 
