@@ -55,7 +55,7 @@ Bring Framework is designed to simplify the development of web applications in J
 - **Customization of exception handling**: using customizable exception handling advice
 - **Properties application configuration**: control application configuration with application properties
 - **Logging controller**: control logging level with application properties
-- **Controlling banner:**: control intro banner with application properties
+- **Controlling banner**: control intro banner with application properties
 
 ## Getting Started
 
