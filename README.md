@@ -1,5 +1,6 @@
 
 
+
 # Bring Framework ![Bobocode Breskul Team](https://img.shields.io/badge/Bobocode%20Breskul%20Team-8A2BE2) [![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](https://opensource.org/licenses/Apache-2.0)
 
 ## What is Bring Framework?
@@ -227,7 +228,63 @@ Define bean scope prototype:
 public class MyBean {
 }
 ```
-### Example 6: Controller method input handling
+### Example 6: Dispatcher mapping
+Let's create our simple CRUD controller.
+
+Create new controller PictureController and add two annotations `@RestController` and `@RequestMapping("/pictures")`, where `/pictures`  web path.
+
+```java 
+@RestController  
+@RequestMapping("/pictures")  
+public class PictureController {}
+```
+
+Then let's add new methods that will handle `GET`, `POST`, `PUT`, `DELETE` requests.
+```java 
+@RestController
+@RequestMapping("/pictures")
+public class PictureController {
+  private final ObjectMapper mapper = new ObjectMapper();
+  private final Map<Integer, PictureDto> storage = new HashMap<>();
+
+  @Get
+  public BringResponse<JsonNode> getAllPictures() {
+    JsonNode node = mapper.valueToTree(storage);
+    return BringResponse.ok(node);
+  }
+
+  @Post
+  public BringResponse<JsonNode> addPicture(@RequestBody PictureDto picture) {
+    storage.put(picture.getId(), picture);
+    JsonNode node = mapper.valueToTree(picture);
+
+    return new BringResponse<>(null, null, ResponseStatus.CREATED);
+  }
+
+  @Put
+  public BringResponse<JsonNode> updatePicture(@RequestBody PictureDto picture) {
+    storage.put(picture.getId(), picture);
+    JsonNode node = mapper.valueToTree(picture);
+
+    return BringResponse.ok(node);
+  }
+
+  @Delete
+  public BringResponse<Void> removeAllPictures() {
+    storage.clear();
+
+    return new BringResponse<>(null, null, ResponseStatus.NO_CONTENT);
+  }
+
+  @Head
+  public BringResponse<Void> head() {
+    return new BringResponse<>(null,
+        Map.of("headerkey", "HeaderValue"),
+        ResponseStatus.NO_CONTENT);
+  }
+}
+```
+### Example 7: Controller method input handling
 Controller can handle input in different ways and combinations:
 - HttpServletRequest/HttpServletResponse as parameter
 - request parameter using @RequestParam annotation
@@ -276,7 +333,7 @@ public void postEntityWithRequestParam(BringRequest<PersonDto> personRequest, @R
     // do work with http entity and param  
 }
 ```
-### Example 7: Controller method response handling:
+### Example 8: Controller method response handling:
 Try out user friendly response wrapper BringResponse object as bytes, plain text or JSON
 ```java
 @RestController
@@ -313,7 +370,7 @@ public class BaseController {
   }
 }
 ```
-### Example 8: Customisation of exception handling
+### Example 9: Customisation of exception handling
 Create your custom exception handler using @ErrorHandlerController and @ExceptionHandler.
 ```java
 @ErrorHandlerController
@@ -334,7 +391,7 @@ public class GlobalErrorHandler {
   }
 }
 ```
-### Example 9: Properties application configuration
+### Example 10: Properties application configuration
 Configure your application context.
 Create application.properties file in the resources folder. 
 Configuration has next options:
@@ -345,13 +402,13 @@ banner=<BOOLEAN>
 logging=<LOGGING LEVEL [INFO|DEBUG|WARN|ERROR]>
 ```
 
-### Example 10: Logging controller
+### Example 11: Logging controller
 Control logging level with application properties in the resources folder
 ```properties
 logging=<LOGGING LEVEL [INFO|DEBUG|WARN|ERROR]>
 ```
 
-### Example 11: Controlling banner
+### Example 12: Controlling banner
 Enable/disable banner using application.properties in the resources folder
 ```properties
 banner=<BOOLEAN>
