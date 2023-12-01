@@ -17,14 +17,46 @@ public class PictureController {}
 
 Then let's add new methods that will handle `GET`, `POST`, `PUT`, `DELETE` requests.
 ```java 
-@RestController  
-@RequestMapping("/pictures")  
+@RestController
+@RequestMapping("/pictures")
 public class PictureController {
+  private final ObjectMapper mapper = new ObjectMapper();
+  private final Map<Integer, PictureDto> storage = new HashMap<>();
 
+  @Get
+  public BringResponse<JsonNode> getAllPictures() {
+    JsonNode node = mapper.valueToTree(storage);
+    return BringResponse.ok(node);
+  }
 
+  @Post
+  public BringResponse<JsonNode> addPicture(@RequestBody PictureDto picture) {
+    storage.put(picture.getId(), picture);
+    JsonNode node = mapper.valueToTree(picture);
+
+    return BringResponse.ok(node);
+  }
+
+  @Put
+  public BringResponse<JsonNode> updatePicture(@RequestBody PictureDto picture) {
+    storage.put(picture.getId(), picture);
+    JsonNode node = mapper.valueToTree(picture);
+
+    return BringResponse.ok(node);
+  }
+
+  @Delete
+  public BringResponse<Void> removeAllPictures() {
+    storage.clear();
+
+    return BringResponse.ok().build();
+  }
+
+  @Head
+  public BringResponse<Void> head() {
+    return BringResponse.ok()
+        .headers(Map.of("headerkey", "HeaderValue"))
+        .build();
+  }
 }
 ```
-
-
-
-To add new RestController 
