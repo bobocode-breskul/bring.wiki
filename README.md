@@ -90,9 +90,21 @@ public class MyController {
   // Controller code here...
 }
 ```
-### Example 2: ...
+### Example 2: Customization of exception handling
 ```java
+@ErrorHandlerController
+public class GlobalErrorHandler {
 
+  @ExceptionHandler
+  public BringResponse<String> handleResourceNotFoundException(ResourceNotFoundException ex) {
+    return new BringResponse<>(ex.getMessage(), Map.of("TestHeader", "TestValue"), ResponseStatus.NOT_FOUND);
+  }
+
+  @ExceptionHandler
+  public BringResponse<String> handleResourceNotFoundException(SystemEngineException ex) {
+    return new BringResponse<>(ex.getMessage(), Map.of("TestHeader", "TestValue"), ResponseStatus.INTERNAL_SERVER_ERROR);
+  }
+}
 ```
 ### Example 3: ...
 ```java
