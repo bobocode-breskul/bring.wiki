@@ -34,7 +34,7 @@ public class PictureController {
     storage.put(picture.getId(), picture);
     JsonNode node = mapper.valueToTree(picture);
 
-    return BringResponse.ok(node);
+    return new BringResponse<>(null, null, ResponseStatus.CREATED);
   }
 
   @Put
@@ -49,14 +49,14 @@ public class PictureController {
   public BringResponse<Void> removeAllPictures() {
     storage.clear();
 
-    return BringResponse.ok().build();
+    return new BringResponse<>(null, null, ResponseStatus.NO_CONTENT);
   }
 
   @Head
   public BringResponse<Void> head() {
-    return BringResponse.ok()
-        .headers(Map.of("headerkey", "HeaderValue"))
-        .build();
+    return new BringResponse<>(null,
+        Map.of("headerkey", "HeaderValue"),
+        ResponseStatus.NO_CONTENT);
   }
 }
 ```
