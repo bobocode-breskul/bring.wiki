@@ -1,8 +1,9 @@
+
 # Bring Framework ![Bobocode Breskul Team](https://img.shields.io/badge/Bobocode%20Breskul%20Team-8A2BE2) [![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](https://opensource.org/licenses/Apache-2.0)
 
 ## What is Bring Framework?
-Bring Framework is a custom web framework that combines HTTP request handling with a Dependency Injection container.
-It uses IoC (Inversion of Control) container, which ....
+Bring Framework is a custom lightweight and flexible web framework for building Java-based web applications that combines HTTP request handling with a Dependency Injection container.
+It uses IoC (Inversion of Control) container, which allows to create objects and it's dependencies in declarative way.
 
 ## Table of Contents
 
@@ -20,10 +21,39 @@ Bring Framework is designed to simplify the development of web applications in J
 
 ## Features
 
-- **Feature One:** .....
-- **Feature Two:** ......
-- **Feature Three:** .....
-- **Feature four:** .....
+- **Dependency injection**:
+	- fail fast:
+		- application won't run if badly configured
+	- injection by type:
+		- direct class
+		- interface usage
+		- inject by name
+		- inject by qualifier
+		- inject by primary
+- **Injection strategy**: by constructor only
+- **Bean scope options**:
+	- singletone
+	- prototype
+- **Bean declaration**:
+	- by annotation
+	- by java configuration (partially, singletone only)
+- **Embedded Tomcat based HTTP server**
+- **Dispatcher mapping**:
+	- RestControllers as IoC beans
+	- RequestMapping for class
+	- CRUD mapping for methods (GET, POST, PUT, DELETE, HEAD)
+- **Controller method parameters injection (combination)**:
+	- HttpServletRequest/HttpServletResponse
+	- RequestBody annotation as plain text or JSON
+	- RequestParam annotation ???
+	- user friendly request wrapper BringRequest object as plain text or JSON
+- **Controller method response handling**:
+	- any raw object as plain text or JSON
+	- user friendly response wrapper BringResponse object as bytes, plain text or JSON
+- **Customization of exception handling**: using customizable exception handling advice
+-**Properties application configuration**: control application configuration with application properties
+- **Logging controller**: control logging level with application properties
+- **Controlling banner:**: control intro banner with application properties
 
 ## Getting Started
 
@@ -35,19 +65,18 @@ Follow these steps to integrate Bring Framework into your project:
 <dependency>
   <groupId>io.github.bobocode-breskul</groupId>
   <artifactId>bring</artifactId>
-  <version>1.0</version> //TODO What the final version will be
+  <version>2.0</version>
 </dependency>
 ```
 
-2. Configure your application context..
+2. Configure your application context.
+Create application.properties file in the resources folder. 
+Configuration has next options:
 
-```java
-import io.github.bobocodebreskul.context.annotations.BringConfiguration;
-
-@BringConfiguration
-public class Config {
-  // Controller code here...
-}
+```properties
+server.port=<SERVER PORT NUMBER>
+banner=<BOOLEAN>
+logging=<LOGGING LEVEL [INFO|DEBUG|WARN|ERROR]>
 ```
 
 ## Configuration
