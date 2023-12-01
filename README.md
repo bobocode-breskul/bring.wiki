@@ -227,44 +227,7 @@ Define bean scope prototype:
 public class MyBean {
 }
 ```
-### Example 6: Controller method response handling:
-Try out user friendly response wrapper BringResponse object as bytes, plain text or JSON
-```java
-@RestController
-@RequestMapping
-public class BaseController {
-  private final ObjectMapper mapper = new ObjectMapper();
-
-  @Get("/json")
-  public BringResponse<JsonNode> doGetJson() {
-    RequestDto dto = new RequestDto();
-    dto.setString("Hello world");
-    dto.setInteger(42);
-
-    JsonNode node = mapper.valueToTree(dto);
-    return BringResponse.ok(node);
-  }
-
-  @Get("/text")
-  public BringResponse<String> doGetText() {
-    RequestDto dto = new RequestDto();
-    dto.setString("Hello world");
-    dto.setInteger(42);
-
-    return BringResponse.ok(dto.toString());
-  }
-
-  @Get("/byte")
-  public BringResponse<byte[]> doGetByte() {
-    RequestDto dto = new RequestDto();
-    dto.setString("Hello world");
-    dto.setInteger(42);
-
-    return BringResponse.ok(dto.toString().getBytes());
-  }
-}
-```
-### Example 7: Controller method input handling
+### Example 6: Controller method input handling
 Controller can handle input in different ways and combinations:
 - HttpServletRequest/HttpServletResponse as parameter
 - request parameter using @RequestParam annotation
@@ -311,6 +274,43 @@ BringRequest with @RequestMethod annotation combination:
 @Post("/post-http-entity-param")  
 public void postEntityWithRequestParam(BringRequest<PersonDto> personRequest, @RequestParam("name") String name) {  
     // do work with http entity and param  
+}
+```
+### Example 7: Controller method response handling:
+Try out user friendly response wrapper BringResponse object as bytes, plain text or JSON
+```java
+@RestController
+@RequestMapping
+public class BaseController {
+  private final ObjectMapper mapper = new ObjectMapper();
+
+  @Get("/json")
+  public BringResponse<JsonNode> doGetJson() {
+    RequestDto dto = new RequestDto();
+    dto.setString("Hello world");
+    dto.setInteger(42);
+
+    JsonNode node = mapper.valueToTree(dto);
+    return BringResponse.ok(node);
+  }
+
+  @Get("/text")
+  public BringResponse<String> doGetText() {
+    RequestDto dto = new RequestDto();
+    dto.setString("Hello world");
+    dto.setInteger(42);
+
+    return BringResponse.ok(dto.toString());
+  }
+
+  @Get("/byte")
+  public BringResponse<byte[]> doGetByte() {
+    RequestDto dto = new RequestDto();
+    dto.setString("Hello world");
+    dto.setInteger(42);
+
+    return BringResponse.ok(dto.toString().getBytes());
+  }
 }
 ```
 ### Example 8: Customisation of exception handling
