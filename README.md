@@ -122,7 +122,7 @@ public class Config {
 
   @BringBean
   public BeanSample getBeanSample() {
-    return new packag.BeanSample();
+    return new BeanSample();
   }
 }
 ```
