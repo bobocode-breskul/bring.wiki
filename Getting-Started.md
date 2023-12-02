@@ -13,7 +13,7 @@ public class Main {
 }
 ```
 
-Then create a new Controller with following code
+Then create a new MyController class with the following code
 
 ```java
 package org.example;
