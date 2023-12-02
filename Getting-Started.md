@@ -1,36 +1,13 @@
-Here is a quick teaser of a complete Bring application in Java:
+Follow these steps to integrate Bring Framework into your project:
 
-Add BringContainer.run(Main.class) to your main method, where "Main.class" is your class annotated with annotation @BringComponentScan.
+1. Open your project's `pom.xml` file.
+2. Add the following Maven dependency:
 
-```java
-package org.example;
-
-@BringComponentScan
-public class Main {
-  public static void main(String[] args) {
-    BringContainer.run(Main.class);
-  }
-}
+```xml
+<dependency>
+  <groupId>io.github.bobocode-breskul</groupId>
+  <artifactId>bring</artifactId>
+  <version>2.0</version>
+</dependency>
 ```
-
-Then create a new MyController class with the following code
-
-```java
-package org.example;
-
-import io.github.bobocodebreskul.context.annotations.BringComponent;
-import io.github.bobocodebreskul.context.annotations.RestController;
-import io.github.bobocodebreskul.context.annotations.Get;
-
-@RestController("/hello")
-@BringComponent
-public class MyController {
-
-  @Get("/world")
-  public String getHello() {
-    return "Hello, world!";
-  }
-}
-```
-
-Now run the application and open http://localhost:8080/hello/world in your browser.
+Find the simple CRUD example of a Bring application [here](https://github.com/bobocode-breskul/bring-crud-example).
