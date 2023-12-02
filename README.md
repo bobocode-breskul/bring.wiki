@@ -100,7 +100,7 @@ Annotation based bean declaration:
 ```java
 // add component by annotation
 @BringComponent
-public class NestedBean {
+public class AnnotatedBean {
 
 }
 ```
